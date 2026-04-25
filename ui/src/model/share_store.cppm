@@ -15,7 +15,7 @@ struct ShareStoreExt {
     using Deleter = void (*)(QQmlPropertyMap*);
     using ptr     = std::unique_ptr<QQmlPropertyMap, Deleter>;
     ShareStoreExt()
-        : extra(ptr(QQmlPropertyMap::create(), [](QQmlPropertyMap* p) {
+        : extra(ptr(nullptr, [](QQmlPropertyMap* p) {
               p->deleteLater();
           })) {
         QJSEngine::setObjectOwnership(extra.get(), QJSEngine::ObjectOwnership::CppOwnership);
