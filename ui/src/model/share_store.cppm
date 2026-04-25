@@ -1,4 +1,5 @@
 module;
+#include <QtCore/qcoreevent.h>
 #include <QtQml/QQmlPropertyMap>
 #include <QtQml/QJSEngine>
 #include <memory>
